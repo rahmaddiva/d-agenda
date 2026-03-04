@@ -1013,3 +1013,72 @@ textarea.form-control {
 .flatpickr-time .arrowDown::after {
   border-top-color: var(--accent-1) !important;
 }
+
+/* --- Lucide Icons --- */
+.inline-icon {
+  display: inline !important;
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  stroke-width: 2;
+}
+
+.nav-icon {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  stroke-width: 2;
+}
+
+.stat-icon svg {
+  width: 22px;
+  height: 22px;
+  color: var(--accent-1);
+  stroke-width: 2;
+}
+
+.confirm-icon svg {
+  width: 48px;
+  height: 48px;
+  color: var(--warning);
+  stroke-width: 1.5;
+}
+
+.empty-icon svg {
+  width: 56px;
+  height: 56px;
+  color: var(--text-muted);
+  stroke-width: 1.5;
+}
+
+.btn-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+}
+
+.btn svg,
+.btn-add-agenda svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+}
+
+.modal-close svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+}
+
+.navbar-brand .icon svg {
+  width: 20px;
+  height: 20px;
+  color: #fff;
+  stroke-width: 2;
+}
+
+.navbar-toggle svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2;
+}

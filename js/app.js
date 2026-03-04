@@ -160,7 +160,7 @@
 
   // ───── Toast ─────
   function showToast(message, type = 'info') {
-    const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+    const icons = { success: '✓', error: '✗', info: 'i' };
     const toast = document.createElement('div');
     toast.className = `toast ${type}`;
     toast.innerHTML = `<span>${icons[type] || ''}</span><span>${message}</span>`;
@@ -216,13 +216,14 @@
     if (todayAgendas.length === 0) {
       agendaList.innerHTML = `
         <div class="empty-state">
-          <div class="empty-icon">📭</div>
+          <div class="empty-icon"><i data-lucide="inbox"></i></div>
           <p>Belum ada agenda untuk hari ini</p>
           <button class="btn-empty" onclick="document.getElementById('btnOpenAdd').click()">
-            ＋ Tambah Agenda Baru
+            <i data-lucide="plus" style="width:16px;height:16px;vertical-align:middle;"></i> Tambah Agenda Baru
           </button>
         </div>
       `;
+      lucide.createIcons();
       return;
     }
 
@@ -230,19 +231,21 @@
       <div class="agenda-card" data-id="${a.id}">
         <div class="agenda-card-header">
           <div class="agenda-card-title">${escapeHtml(a.title)}</div>
-          <div class="agenda-card-time">🕐 ${a.time || '-'}</div>
+          <div class="agenda-card-time"><i data-lucide="clock" class="inline-icon"></i> ${a.time || '-'}</div>
         </div>
         <div class="agenda-card-meta">
-          <span>👤 ${escapeHtml(a.creator || '-')}</span>
-          ${a.attendees && a.attendees.length ? `<span>👥 ${a.attendees.length} peserta</span>` : ''}
+          <span><i data-lucide="user" class="inline-icon"></i> ${escapeHtml(a.creator || '-')}</span>
+          ${a.attendees && a.attendees.length ? `<span><i data-lucide="users" class="inline-icon"></i> ${a.attendees.length} peserta</span>` : ''}
         </div>
         <div class="agenda-card-actions">
-          <button class="btn-icon" title="Lihat Detail" data-action="view" data-id="${a.id}">👁</button>
-          <button class="btn-icon" title="Edit" data-action="edit" data-id="${a.id}">✏️</button>
-          <button class="btn-icon danger" title="Hapus" data-action="delete" data-id="${a.id}">🗑</button>
+          <button class="btn-icon" title="Lihat Detail" data-action="view" data-id="${a.id}"><i data-lucide="eye"></i></button>
+          <button class="btn-icon" title="Edit" data-action="edit" data-id="${a.id}"><i data-lucide="pencil"></i></button>
+          <button class="btn-icon danger" title="Hapus" data-action="delete" data-id="${a.id}"><i data-lucide="trash-2"></i></button>
         </div>
       </div>
     `).join('');
+
+    lucide.createIcons();
   }
 
   function animateValue(el, target) {
@@ -416,7 +419,7 @@
 
     const attendeesHtml = (agenda.attendees && agenda.attendees.length)
       ? `<div class="attendees-list">
-           ${agenda.attendees.map(a => `<span class="attendee-tag">👤 ${escapeHtml(a)}</span>`).join('')}
+           ${agenda.attendees.map(a => `<span class="attendee-tag"><i data-lucide="user" class="inline-icon"></i> ${escapeHtml(a)}</span>`).join('')}
          </div>`
       : '<span style="color: var(--text-muted)">Tidak ada peserta</span>';
 
@@ -427,15 +430,15 @@
       </div>
       <div class="detail-field">
         <div class="detail-label">Tanggal</div>
-        <div class="detail-value">📅 ${formatDate(agenda.date)}</div>
+        <div class="detail-value"><i data-lucide="calendar" class="inline-icon"></i> ${formatDate(agenda.date)}</div>
       </div>
       <div class="detail-field">
         <div class="detail-label">Jam</div>
-        <div class="detail-value">🕐 ${agenda.time || '-'}</div>
+        <div class="detail-value"><i data-lucide="clock" class="inline-icon"></i> ${agenda.time || '-'}</div>
       </div>
       <div class="detail-field">
         <div class="detail-label">Dibuat Oleh</div>
-        <div class="detail-value">👤 ${escapeHtml(agenda.creator || '-')}</div>
+        <div class="detail-value"><i data-lucide="user" class="inline-icon"></i> ${escapeHtml(agenda.creator || '-')}</div>
       </div>
       <div class="detail-field">
         <div class="detail-label">Peserta</div>
@@ -456,6 +459,7 @@
     `;
 
     modalDetail.classList.add('active');
+    lucide.createIcons();
   }
 
   function closeDetailModal() {
@@ -483,26 +487,25 @@
       grouped[a.date].push(a);
     });
 
-    let lines = [`📋 DAFTAR AGENDA`, `═══════════════════════════`, ''];
+    let lines = [``, ``, ''];
 
     Object.keys(grouped).forEach(date => {
-      lines.push(`📅 ${formatDate(date)}`);
+      lines.push(` ${formatDate(date)}`);
       lines.push(`───────────────────────────`);
       grouped[date].forEach((a, i) => {
-        lines.push(`${i + 1}. 📌 ${a.title}`);
-        lines.push(`   🕐 ${a.time || '-'}`);
-        lines.push(`   👤 ${a.creator || '-'}`);
+        lines.push(`${i + 1}. ${a.title}`);
+        lines.push(`   ${a.time || '-'}`);
         if (a.attendees && a.attendees.length) {
-          lines.push(`   👥 ${a.attendees.join(', ')}`);
+          lines.push(`   ${a.attendees.join(', ')}`);
         }
         if (a.description) {
-          lines.push(`   📝 ${a.description}`);
+          lines.push(`   ${a.description}`);
         }
         lines.push('');
       });
     });
 
-    lines.push(`═══════════════════════════`);
+    lines.push(``);
     lines.push(`Total: ${agendas.length} agenda`);
 
     const text = lines.join('\n');
@@ -707,6 +710,7 @@
     renderDashboard();
     initCalendar();
     initTimepicker();
+    lucide.createIcons();
   }
 
   // Start app when DOM is ready
