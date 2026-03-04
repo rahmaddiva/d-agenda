@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="D-Agenda — Aplikasi Pendataan Agenda Harian untuk pegawai dan umum">
+    <title>D-Agenda — Pendataan Agenda Harian DP3AP2KB</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- FullCalendar CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+
+    <!-- Flatpickr CDN (Timepicker) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <!-- App Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <div class="icon">📋</div>
+            <span>D-Agenda - DP3AP2KB</span>
+        </div>
+
+        <button class="navbar-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+
+        <div class="navbar-nav" id="navMenu">
+            <button class="nav-link active" data-section="dashboard" id="nav-dashboard">
+                📊 Dashboard
+            </button>
+            <button class="nav-link" data-section="calendar" id="nav-calendar">
+                📅 Kalender
+            </button>
+            <button class="btn-add-agenda" id="btnOpenAdd">
+                ＋ <span class="label">Tambah Agenda</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+
+        <!-- ===== DASHBOARD SECTION ===== -->
+        <section class="section active" id="section-dashboard">
+            <div class="section-header">
+                <h1>Dashboard Agenda</h1>
+                <p id="dashboardDate">Memuat...</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📌</div>
+                    <div class="stat-value" id="statToday">0</div>
+                    <div class="stat-label">Agenda Hari Ini</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📆</div>
+                    <div class="stat-value" id="statWeek">0</div>
+                    <div class="stat-label">Agenda Minggu Ini</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📁</div>
+                    <div class="stat-value" id="statMonth">0</div>
+                    <div class="stat-label">Agenda Bulan Ini</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-value" id="statTotal">0</div>
+                    <div class="stat-label">Total Agenda</div>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <button class="btn btn-secondary" id="btnCopyAll">📋 Salin Semua Agenda</button>
+                <button class="btn btn-secondary" id="btnExport">📥 Export JSON</button>
+                <button class="btn btn-secondary" id="btnImport">📤 Import JSON</button>
+                <input type="file" id="importInput" accept=".json">
+            </div>
+
+            <!-- Agenda List -->
+            <div class="agenda-list-header">
+                <h2>📌 Agenda Hari Ini</h2>
+                <span class="badge" id="todayBadge">0 agenda</span>
+            </div>
+
+            <div class="agenda-list" id="agendaList">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ===== CALENDAR SECTION ===== -->
+        <section class="section" id="section-calendar">
+            <div class="section-header">
+                <h1>Kalender Agenda</h1>
+                <p>Klik tanggal untuk menambahkan agenda baru</p>
+            </div>
+            <div id="calendarContainer"></div>
+        </section>
+
+    </main>
+
+    <!-- ===== ADD / EDIT MODAL ===== -->
+    <div class="modal-overlay" id="modalForm">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalFormTitle">Tambah Agenda</h2>
+                <button class="modal-close" id="btnCloseForm">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="agendaForm" novalidate>
+                    <input type="hidden" id="formId">
+
+                    <div class="form-group">
+                        <label for="formTitle">Judul Acara <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="formTitle"
+                            placeholder="Contoh: Rapat Koordinasi Divisi" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="formDate">Tanggal <span class="required">*</span></label>
+                            <input type="date" class="form-control" id="formDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="formTime">Jam <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="formTime" placeholder="🕐 Pilih jam" required
+                                readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formCreator">Nama Pembuat <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="formCreator"
+                            placeholder="Nama pegawai yang menginput">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formAttendees">Peserta / Yang Menghadiri</label>
+                        <textarea class="form-control" id="formAttendees"
+                            placeholder="Pisahkan dengan koma, contoh: Andi, Sari, Dewi" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formDescription">Deskripsi (opsional)</label>
+                        <textarea class="form-control" id="formDescription"
+                            placeholder="Keterangan tambahan tentang acara..." rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="btnCancelForm">Batal</button>
+                <button class="btn btn-primary" id="btnSaveForm">💾 Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DETAIL MODAL ===== -->
+    <div class="modal-overlay" id="modalDetail">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Detail Agenda</h2>
+                <button class="modal-close" id="btnCloseDetail">✕</button>
+            </div>
+            <div class="modal-body" id="detailBody">
+                <!-- Rendered by JS -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="btnDeleteDetail">🗑 Hapus</button>
+                <button class="btn btn-primary" id="btnEditDetail">✏️ Edit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CONFIRM DIALOG ===== -->
+    <div class="confirm-overlay" id="confirmDialog">
+        <div class="confirm-box">
+            <div class="confirm-icon">⚠️</div>
+            <h3>Hapus Agenda?</h3>
+            <p>Data yang sudah dihapus tidak dapat dikembalikan.</p>
+            <div class="confirm-actions">
+                <button class="btn btn-secondary" id="btnConfirmCancel">Batal</button>
+                <button class="btn btn-danger" id="btnConfirmYes">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST CONTAINER ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- App Script -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,35 @@
+{
+  "agendas": [
+    {
+      "id": "sample001",
+      "title": "Rapat Koordinasi Divisi IT",
+      "date": "2026-03-04",
+      "time": "09:00",
+      "creator": "Budi Santoso",
+      "attendees": ["Andi Wijaya", "Sari Dewi", "Riko Pratama"],
+      "description": "Membahas progres project dan roadmap Q2 2026",
+      "createdAt": "2026-03-03T08:00:00.000Z"
+    },
+    {
+      "id": "sample002",
+      "title": "Sosialisasi Kebijakan Baru",
+      "date": "2026-03-04",
+      "time": "13:00",
+      "creator": "Dewi Lestari",
+      "attendees": ["Seluruh Pegawai"],
+      "description": "Sosialisasi kebijakan kerja hybrid terbaru",
+      "createdAt": "2026-03-03T09:30:00.000Z"
+    },
+    {
+      "id": "sample003",
+      "title": "Training Excel Advanced",
+      "date": "2026-03-06",
+      "time": "10:00",
+      "creator": "Ahmad Fauzi",
+      "attendees": ["Tim Keuangan", "Tim Admin"],
+      "description": "Pelatihan fitur pivot table dan macro",
+      "createdAt": "2026-03-03T10:00:00.000Z"
+    }
+  ],
+  "exportedAt": "2026-03-03T12:00:00.000Z"
+}
